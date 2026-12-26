@@ -9,7 +9,10 @@ import comfy.utils
 class LoraTagLoader:
     def __init__(self):
         self.loaded_lora = None
-        self.tag_pattern = "\<[0-9a-zA-Z\:\_\-\.\s\/\(\)\\\\]+\>"
+        # Only match <lora:...> tags. The old pattern matched ANY <...> span, so other
+        # angle-bracket text such as MiniMax H3 references (<Picture 1>, <Picture 2>,
+        # <Video 1>, <Audio 1>) was stripped from the prompt whenever it contained one.
+        self.tag_pattern = "\<lora\:[0-9a-zA-Z\:\_\-\.\s\/\(\)\\\\]*\>"
 
     @classmethod
     def INPUT_TYPES(s):
